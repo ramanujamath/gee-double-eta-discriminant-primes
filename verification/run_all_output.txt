@@ -1,0 +1,44 @@
+== check_forms.py
+D = -551: h = 26; 50 prime representatives check; 325 allowed pairs, 325 indexed entries (Table 2).
+D = -759: h = 24; 46 prime representatives check; 198 allowed pairs, 594 indexed entries (Table 2).
+D = -899: h = 14; 26 prime representatives check; 91 allowed pairs, 91 indexed entries (Table 2).
+D = -935: h = 28; 54 prime representatives check; 378 allowed pairs, 378 indexed entries (Table 2).
+D = -879: h = 22, so the class group contains an element of order 11 (Lemma 2.1 applies).
+   (0 s)
+
+== check_catalog.py
+D = -551: 91 catalog polynomials; all squarefree; 91 have a witness prime >= 67; degrees {26: 91}; excluded (degree h/2): []
+D = -759: 161 catalog polynomials; all squarefree; 161 have a witness prime >= 37; degrees {24: 140, 48: 21}; excluded (degree h/2): []
+D = -899: 28 catalog polynomials; all squarefree; 28 have a witness prime >= 101; degrees {14: 28}; excluded (degree h/2): []
+D = -935: 120 catalog polynomials; all squarefree; 117 have a witness prime >= 107; degrees {28: 117}; excluded (degree h/2): [49, 54, 105]
+Largest witness prime: 3449 (trial division to 58 suffices).
+   (0 s)
+
+== check_attainment.py
+D = -551: (p,q,k) = (79,19,17376) admissible; ratio to reference = -zeta3^0; polynomial = Appendix A (degree 26); conjugate separation 1.43e-01; disc = (4), largest prime 67.
+D = -759: (p,q,k) = (101,1039,273000) admissible; ratio to reference = -zeta3^2; polynomial = Appendix A (degree 24); conjugate separation 4.85e-02; disc = (4), largest prime 37.
+D = -879: (p,q,k) = (293,547,3139056) admissible; ratio to reference = zeta3^1; polynomial = Appendix A (degree 22); conjugate separation 1.05e-01; disc = (4), largest prime 293.
+D = -899: (p,q,k) = (103,29,20112) admissible; ratio to reference = zeta3^0; polynomial = Appendix A (degree 14); conjugate separation 7.27e-02; disc = (4), largest prime 101.
+D = -935: (p,q,k) = (127,5,9648) admissible; ratio to reference = -zeta3^0; polynomial = Appendix A (degree 28); conjugate separation 1.86e-01; disc = (4), largest prime 107.
+   (0 s)
+
+== check_descent.py
+Theorem 6.1: admissibility, class group C7 x C2 x C2, u = -(reference for (7,27)), u^sigma_a = u^sigma_c = -1/u and u^sigma_b = u (numerically), P = X^7 Q(X-1/X-2), Q irreducible mod 2, the square identity, and disc Q = disc F * (5^3*7*11^4*31)^2 all check.
+   (0 s)
+
+== check_orbits.py
+D = -551: 325 indexed entries recomputed (h = 26); every one matches its catalog token; max rounding error 1.5e-54; 0 nongenerating []; every generating entry has a prime >= 67 dividing disc M (smallest such primes range over 67..1409); min conjugate separation 4.17e-05; 5 s
+D = -759: 594 indexed entries recomputed (h = 24); every one matches its catalog token; max rounding error 2.4e-54; 0 nongenerating []; every generating entry has a prime >= 37 dividing disc M (smallest such primes range over 37..997); min conjugate separation 8.29e-04; 10 s
+D = -899: 91 indexed entries recomputed (h = 14); every one matches its catalog token; max rounding error 1.8e-59; 0 nongenerating []; every generating entry has a prime >= 101 dividing disc M (smallest such primes range over 101..2467); min conjugate separation 6.15e-03; 1 s
+D = -935: 378 indexed entries recomputed (h = 28); every one matches its catalog token; max rounding error 3.8e-50; 3 nongenerating [(7, 18, 0, 14), (7, 27, 0, 14), (18, 27, 0, 14)]; every generating entry has a prime >= 107 dividing disc M (smallest such primes range over 107..3449); min conjugate separation 2.86e-04; 8 s
+   (23 s)
+
+== check_independence.py
+D = -551: 325 class pairs recomputed with different primes; same polynomials up to sign (and twist order).
+D = -759: 198 class pairs recomputed with different primes; same polynomials up to sign (and twist order).
+D = -899: 91 class pairs recomputed with different primes; same polynomials up to sign (and twist order).
+D = -935: 378 class pairs recomputed with different primes; same polynomials up to sign (and twist order).
+D = -879: 495 indexed entries; all 495 generating ones have 293 | disc M (consistent with Lemma 2.1).
+   (27 s)
+
+All checks passed.
