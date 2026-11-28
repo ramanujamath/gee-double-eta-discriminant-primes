@@ -1,0 +1,517 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fc}{\mathfrak{c}}
+\newcommand{\ee}{\mathbf{e}}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Nm}{N}
+
+\title[Discriminant primes of double eta class invariants]{Optimal discriminant-prime bounds for five families\\ of double eta class invariants}
+
+\author{}
+
+\subjclass[2020]{11G15, 11R37 (primary); 11F20, 11Y40 (secondary)}
+\keywords{double eta quotient, class invariant, Hilbert class field, polynomial discriminant, complex multiplication}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+A class invariant is a special value of a modular function that generates the Hilbert class field of an imaginary quadratic field. In her thesis, Gee observed that suitable double eta quotients usually give class invariants whose minimal polynomials have discriminants divisible only by primes smaller than the absolute value of the field discriminant~$D$. She listed five discriminants, $D=-551,-759,-879,-899,-935$, for which her search had found no such example. For each of these five discriminants and the natural family of double eta class invariants with prime parameters, we determine the smallest possible value of the largest prime dividing the discriminant of the minimal polynomial. The minima are $67$, $37$, $293$, $101$ and $107$; each is attained by an explicit generator of the Hilbert class field, and each is smaller than~$|D|$. At $D=-879$ the lower bound follows from ramification. For the other four discriminants we reduce the infinitely many prime parameters to a finite list indexed by pairs of ideal classes, compute the corresponding minimal polynomials exactly, and certify the lower bound for each by a common factor of the polynomial and its derivative modulo a prime. We also describe the Hilbert class field at $D=-935$ by a polynomial of degree seven, and explain the three class pairs there that fail to give generators.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
+Let $K$ be an imaginary quadratic field. Its Hilbert class field $H$ is the largest extension of $K$ that is abelian and unramified at every prime; the Galois group $\Gal(H/K)$ is isomorphic to the ideal class group of $K$. A standard way to write $H$ down explicitly is to evaluate a modular function at a suitable point of the upper half-plane: such a value, when it lies in $H$, is called a \emph{class invariant}, and its minimal polynomial over $\Q$ then defines $H$ over $K$. The classical choice, the $j$-function, gives the Hilbert class polynomial, whose coefficients are enormous. Many other modular functions give polynomials with much smaller coefficients \cite{EngeSutherland, HoubenStreng}.
+
+Besides the size of the coefficients, one can ask which primes divide the \emph{discriminant} of the minimal polynomial. In Chapter~4 of her thesis, Gee observed that suitable double eta quotients frequently give class invariants all of whose polynomial-discriminant primes are smaller than $|D|$, where $D$ is the discriminant of~$K$. She listed five discriminants for which her search had not produced such an example \cite[Chapter~4, p.~91]{Gee}:
+\begin{equation}\label{eq:fiveD}
+\mathcal{D}=\{-551,\,-759,\,-879,\,-899,\,-935\}.
+\end{equation}
+We give such examples for all five discriminants, and we determine the best possible bound within the family of double eta quotients with prime parameters, defined below.
+
+\subsection{Setting}
+For $D\in\mathcal D$ put $K_D=\Q(\sqrt D)$, with $\sqrt D$ in the upper half-plane, and
+\[
+\theta_D=\frac{-1+\sqrt D}{2}.
+\]
+All five numbers in \eqref{eq:fiveD} are fundamental discriminants, so the ring of integers of $K_D$ is $\Z[\theta_D]$. Let $H_D$ be the Hilbert class field of $K_D$ and $h_D=[H_D:K_D]$ the class number.
+
+The \emph{Dedekind eta function} and the \emph{double eta quotient} of level $pq$ are
+\[
+\eta(z)=e^{\pi i z/12}\prod_{n\ge1}\bigl(1-e^{2\pi i n z}\bigr),\qquad
+w_{p,q}(z)=\frac{\eta(z/p)\,\eta(z/q)}{\eta(z)\,\eta(z/pq)}\qquad(\operatorname{Im} z>0).
+\]
+
+\begin{definition}\label{def:admissible}
+A triple $(p,q,k)$ is \emph{admissible} for $D$ if $p$ and $q$ are primes different from $2$ and~$3$ (not necessarily distinct), $k$ is an integer, and
+\begin{equation}\label{eq:admissible}
+k\equiv 0\pmod{24},\qquad k^2-k+\tfrac{1-D}{4}\equiv0\pmod{pq},\qquad (p-1)(q-1)\equiv0\pmod{4\gcd(D,6)} .
+\end{equation}
+For an admissible triple put $\zeta_3=e^{2\pi i/3}$ and
+\begin{equation}\label{eq:rho}
+\rho_{D;p,q,k}=\zeta_3^{\,y}\,w_{p,q}(\theta_D+k),\qquad
+y=\begin{cases}2,& p\equiv q\equiv2\pmod 3,\\ 0,&\text{otherwise.}\end{cases}
+\end{equation}
+\end{definition}
+
+By a theorem of Gee \cite[Chapter~4, Theorem~4]{Gee}, every value \eqref{eq:rho} lies in $H_D$. Let $\mathcal A_D$ be the set of those values $\rho$ in \eqref{eq:rho} that \emph{generate} $H_D$ over $K_D$, that is, satisfy $K_D(\rho)=H_D$. All values \eqref{eq:rho} are algebraic units (Section~\ref{sec:reduction}).
+
+For an algebraic integer $\alpha$, write $M_\alpha\in\Z[X]$ for its monic minimal polynomial over $\Q$. For a monic polynomial $M$ with roots $r_1,\dots,r_n$ (with multiplicity), its \emph{discriminant} is $\disc M=\prod_{i<j}(r_i-r_j)^2$; it is an integer when $M\in\Z[X]$, and it vanishes exactly when $M$ has a repeated root. For a number field $F$, $\disc F$ denotes the field discriminant. For an integer $n$ with $|n|>1$, $P^+(n)$ denotes the largest prime dividing $n$, and $P^+(\pm1)=1$. Finally define
+\[
+L_D=\min_{\rho\in\mathcal A_D}P^+(\disc M_\rho).
+\]
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+The sets $\mathcal A_D$ are nonempty, and
+\[
+(L_{-551},\,L_{-759},\,L_{-879},\,L_{-899},\,L_{-935})=(67,\,37,\,293,\,101,\,107).
+\]
+The admissible triples of Table~\ref{tab:attain} attain these minima. For each of them, $[\Q(\rho):\Q]=h_D$ and $K_D(\rho)=H_D$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Admissible triples attaining the minimum. In every row $y=0$ in \eqref{eq:rho}.}\label{tab:attain}
+\begin{tabular}{rrrrrr}
+\toprule
+$D$ & $h_D$ & $p$ & $q$ & $k$ & $L_D$\\
+\midrule
+$-551$ & 26 & 79 & 19 & 17376 & 67\\
+$-759$ & 24 & 101 & 1039 & 273000 & 37\\
+$-879$ & 22 & 293 & 547 & 3139056 & 293\\
+$-899$ & 14 & 103 & 29 & 20112 & 101\\
+$-935$ & 28 & 127 & 5 & 9648 & 107\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $M_D$ for the minimal polynomial of the value in Table~\ref{tab:attain}. Its coefficients are listed in Appendix~\ref{app:attain}, and its discriminant factors as
+\begin{equation}\label{eq:discs}
+\begin{aligned}
+\disc M_{-551}&=11^{12}\,13^{4}\,19^{32}\,29^{35}\,67^{4},\\
+\disc M_{-759}&=3^{96}\,11^{20}\,13^{4}\,23^{10}\,37^{2},\\
+\disc M_{-879}&=-3^{75}\,7^{8}\,13^{12}\,17^{10}\,53^{6}\,59^{4}\,71^{4}\,293^{10},\\
+\disc M_{-899}&=-2^{94}\,13^{4}\,19^{4}\,29^{6}\,31^{7}\,41^{4}\,101^{4},\\
+\disc M_{-935}&=5^{74}\,7^{20}\,11^{22}\,17^{16}\,19^{4}\,31^{4}\,53^{6}\,73^{4}\,101^{4}\,107^{4}.
+\end{aligned}
+\end{equation}
+Every prime in these factorizations is smaller than $|D|$, which answers Gee's question for the five discriminants. Theorem~\ref{thm:main} concerns the family \eqref{eq:rho} only; it does not optimize over all generators of $H_D$, nor over rational functions of the values \eqref{eq:rho}.
+
+\subsection{Related work}
+The polynomials were computed with the theory of class invariants from double eta quotients developed by Enge and Schertz \cite[Theorems~3.2--3.4]{EngeSchertz2004}. Their later theorem on ramified primes \cite[Theorem~5]{EngeSchertz2013} explains the three class pairs at $D=-935$ that do not give generators; Section~\ref{sec:935} makes this explicit. Earlier work concentrated on making the coefficients small and the computation fast \cite{EngeSutherland, HoubenStreng}; our objective is instead the largest prime divisor of the discriminant. At $D=-899$, the Ramanujan class invariant studied by Chavan already has all discriminant primes below $899$ \cite[Table~2]{Chavan}. We do not attempt to characterize all discriminants with this small-prime property.
+
+\subsection{Outline}
+At $D=-879$ the lower bound is a consequence of ramification (Section~\ref{sec:ramification}): every generator of $H$ has $293\mid\disc M$. For the other four discriminants, Section~\ref{sec:reduction} shows that the value \eqref{eq:rho} depends, up to a root of unity in $H$, only on the ideal classes of two ideals of norms $p$ and $q$. This reduces the infinitely many admissible triples to a finite list. Section~\ref{sec:computation} explains how the minimal polynomial of each entry is computed and certified. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, and Section~\ref{sec:935} treats the three exceptional pairs at $D=-935$. Section~\ref{sec:verification} describes the scope of the computation and the independent checks that accompany the paper. Appendix~\ref{app:attain} lists the five attaining polynomials and Appendix~\ref{app:cert} the complete certificate.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Forms, ideals and classes}
+Throughout, $D$ is a negative fundamental discriminant, $K=\Q(\sqrt D)$, $\OK=\Z[\theta]$ with $\theta=(-1+\sqrt D)/2$, $H$ is the Hilbert class field and $h=[H:K]$. For a nonzero fractional ideal $\fa$ of $\OK$, $[\fa]$ denotes its class in the class group $\Cl(\OK)$, and $\Nm\fa$ its norm. For integers $u,v$ we write $[u,v]$ for the $\Z$-span $u\Z+v\Z$.
+
+A \emph{form} of discriminant $D$ is a polynomial $ax^2+bxy+cy^2$ with $a,b,c\in\Z$, $a>0$, $\gcd(a,b,c)=1$ and $b^2-4ac=D$; we write it $[a,b,c]$. Two forms are \emph{properly equivalent} if one is obtained from the other by an integral change of variables of determinant~$1$. The form $[a,b,c]$ corresponds to the ideal $\bigl[a,\tfrac{-b+\sqrt D}{2}\bigr]$ of norm $a$, and this gives a bijection between proper equivalence classes of forms and $\Cl(\OK)$. A form is \emph{reduced} if $|b|\le a\le c$, with $b\ge0$ when $|b|=a$ or $a=c$. Each class contains exactly one reduced form, and reduced forms satisfy $a\le\sqrt{|D|/3}$, so they are easily listed. The principal class corresponds to $[1,1,\tfrac{1-D}4]$. We attach to the form $[a,b,c]$ the point $\tau=\frac{-b+\sqrt D}{2a}$ of the upper half-plane.
+
+\subsection{The Galois action}
+The extension $H/\Q$ is Galois. Under the Artin isomorphism $\Cl(\OK)\cong\Gal(H/K)$ we write $\sigma_g$ for the automorphism attached to the class $g$. Complex conjugation $c$ satisfies $c\,\sigma_g\,c^{-1}=\sigma_g^{-1}$, so $\Gal(H/\Q)$ is the semidirect product $\Gal(H/K)\rtimes\langle c\rangle$ with $c$ acting by inversion. The extension $H/\Q$ is unramified outside the primes dividing~$D$, and each such prime has ramification index $2$ in $H$ (it ramifies in $K/\Q$ and not in $H/K$).
+
+\emph{Genus theory} describes the largest subfield of $H$ that is abelian over $\Q$ (the genus field). Write $D=D_1\cdots D_t$ as a product of prime discriminants ($-4$, $\pm8$, or $(-1)^{(r-1)/2}r$ for odd primes $r$); then the genus field is $K(\sqrt{D_1},\dots,\sqrt{D_t})$, of degree $2^{t-1}$ over $K$.
+
+\subsection{Discriminants}
+For an algebraic integer $\alpha$ with $F=\Q(\alpha)$ one has
+\begin{equation}\label{eq:index}
+\disc M_\alpha=\disc F\cdot[\mathcal O_F:\Z[\alpha]]^2 .
+\end{equation}
+So every prime that ramifies in $F$ divides $\disc M_\alpha$, but $\disc M_\alpha$ may have further primes coming from the index. For a monic $M\in\Z[X]$ of degree $n$, $\disc M=(-1)^{n(n-1)/2}\Res(M,M')$, where $M'$ is the formal derivative and the resultant is the determinant of the Sylvester matrix. In particular, a prime $\ell$ divides $\disc M$ if and only if $M$ and $M'$ have a nonconstant common factor in $\F_\ell[X]$, where $\F_\ell=\Z/\ell\Z$. The two operations
+\[
+S(C)(X)=(-1)^nC(-X),\qquad I(C)(X)=c_0X^nC(1/X)\qquad(C=\textstyle\sum_{i=0}^n c_iX^i,\ c_0=\pm1),
+\]
+send the minimal polynomial of a unit $\alpha$ to those of $-\alpha$ and of $1/\alpha$, and both preserve the discriminant.
+
+\begin{lemma}\label{lem:orbit}
+Let $H/\Q$ be a finite Galois extension and $\alpha\in H$ an algebraic integer. Then
+\[
+\prod_{\sigma\in\Gal(H/\Q)}(X-\sigma\alpha)=M_\alpha(X)^{[H:\Q]/\deg M_\alpha}.
+\]
+If this product equals $C(X)^m$ with $C\in\Z[X]$ monic and squarefree, then $C=M_\alpha$.
+\end{lemma}
+
+\begin{proof}
+The Galois group acts transitively on the roots of $M_\alpha$, and each root is hit by the same number of elements; this gives the identity. The second statement follows from unique factorization in $\Q[X]$.
+\end{proof}
+
+\section{A lower bound from ramification}\label{sec:ramification}
+
+\begin{lemma}\label{lem:ramification}
+Let $K$ be an imaginary quadratic field of discriminant $D$ with Hilbert class field $H$, and suppose that the class group of $K$ is not an elementary abelian $2$-group (some class has order greater than~$2$). If $\alpha\in H$ is an algebraic integer with $K(\alpha)=H$, then every prime dividing $D$ divides $\disc M_\alpha$.
+\end{lemma}
+
+\begin{proof}
+Put $F=\Q(\alpha)$, $G=\Gal(H/K)$ and $J=\Gal(H/F)$. Since $KF=H$, we have $[H:F]\le2$ and $J\cap G=\{1\}$. If $|J|=2$, its nonidentity element lies outside $G$ and acts on $G$ by inversion. Such a $J$ is not normal in $\Gal(H/\Q)$: a normal subgroup of order two is central, so its generator would commute with $G$, forcing $g=g^{-1}$ for all $g\in G$, which is excluded. Hence, whether $|J|=1$ or $2$, the intersection of all conjugates of $J$ is trivial, and the Galois closure of $F$ is $H$.
+
+Let $r$ be a prime dividing $D$. Then $r$ ramifies in $H$. A prime is unramified in a number field if and only if it is unramified in its Galois closure; since the Galois closure of $F$ is $H$, the prime $r$ ramifies in $F$, so $r\mid\disc F$, and $r\mid\disc M_\alpha$ by \eqref{eq:index}.
+\end{proof}
+
+At $D=-879=-3\cdot293$ there are $22$ reduced forms, so $h=22$ and the class group contains an element of order~$11$. Every element of $\mathcal A_{-879}$ is a unit (Section~\ref{sec:reduction}), so Lemma~\ref{lem:ramification} gives
+\begin{equation}\label{eq:879}
+P^+(\disc M_\rho)\ge 293\qquad(\rho\in\mathcal A_{-879}).
+\end{equation}
+The attaining value of Table~\ref{tab:attain} gives equality once its polynomial is identified (Section~\ref{sec:proof}). Only the other four discriminants require a search over class pairs.
+
+\section{Reduction to finitely many class pairs}\label{sec:reduction}
+
+Fix $D\in\mathcal D$ and drop the index $D$. For an admissible triple $(p,q,k)$ write $\rho=\rho_{D;p,q,k}$ and put
+\[
+\fa=[p,\theta+k],\qquad \fb=[q,\theta+k].
+\]
+Since $\Nm(\theta+k)=k^2-k+\frac{1-D}4\equiv0\pmod{pq}$, these are ideals of norms $p$ and $q$, and if $p\ne q$ then $\fa\fb=[pq,\theta+k]$. If $p=q$, admissibility forces $p$ to split: indeed $(1-2k)^2\equiv D\pmod{4p^2}$, and if $p\mid D$ then $p\mid 1-2k$, so $p^2\mid D$, impossible for an odd prime and a fundamental discriminant. In that case $\fa=\fb$ is a split prime ideal and $[p^2,\theta+k]=\fa^2$.
+
+\subsection{Gee's identity and roots of unity}
+Let $\Delta(z)=\eta(z)^{24}$ be the discriminant modular form. For a lattice with oriented basis $\omega_1,\omega_2$ (meaning $\operatorname{Im}(\omega_1/\omega_2)>0$) put $\Delta([\omega_1,\omega_2])=\omega_2^{-12}\Delta(\omega_1/\omega_2)$; this does not depend on the oriented basis, and $\Delta(\lambda\Lambda)=\lambda^{-12}\Delta(\Lambda)$ for $\lambda\in\C^\times$. Gee's identity \cite[Chapter~4, equation~(18)]{Gee} reads
+\begin{equation}\label{eq:gee}
+\rho^{24}=\frac{\Delta(\fa)\,\Delta(\fb)}{\Delta(\OK)\,\Delta(\fa\fb)} .
+\end{equation}
+(It follows from the definitions, since $[\theta+k,p]=\fa$, $[\theta+k,q]=\fb$, $[\theta+k,pq]=\fa\fb$ and $[\theta+k,1]=\OK$, and $\zeta_3^{24y}=1$.) By the scaling rule, the right side depends only on the classes $[\fa]$ and $[\fb]$, and it equals $1$ if either class is principal. For a positive integer $m$, let $\mu_m$ be the group of $m$th roots of unity.
+
+\begin{lemma}\label{lem:roots}
+One has $\mu_{24}\cap H=\{\pm1\}$ if $3\nmid D$ and $\mu_{24}\cap H=\mu_6$ if $3\mid D$. Two admissible values with the same unordered pair of classes $\{[\fa],[\fb]\}$ differ by a factor in $\mu_{24}\cap H$. If $[\fa]$ or $[\fb]$ is principal, then $\rho$ does not generate $H$ over $K$.
+\end{lemma}
+
+\begin{proof}
+The five discriminants are odd, so $\Q(i)$, which is ramified only at $2$, is not contained in $H$; thus $H$ contains no root of unity of order $4$, and hence none of order $8$, $12$ or $24$. The field $\Q(\zeta_3)=\Q(\sqrt{-3})$ is ramified only at $3$, so $\zeta_3\notin H$ if $3\nmid D$. If $3\mid D$, then $-3$ is one of the prime discriminants of $D$ (for example $-759=(-3)(-11)(-23)$ and $-879=(-3)\cdot293$), so $\sqrt{-3}$ lies in the genus field and $\zeta_3\in H$. This proves the first assertion. Since $w_{p,q}=w_{q,p}$, the value only depends on the unordered pair, and \eqref{eq:gee} shows that the quotient of two values with the same pair is a $24$th root of unity in $H$. If a class is principal, $\rho^{24}=1$, so $\rho\in\mu_{24}\cap H$ and $[K(\rho):K]\le2<h$.
+\end{proof}
+
+\subsection{A class character when \texorpdfstring{$3\mid D$}{3 divides D}}
+Suppose $3\mid D$. For a class $g$ choose an integral ideal $\fc$ in $g$ with norm prime to $3$, and put
+\[
+\chi(g)\equiv\Nm\fc\pmod3,\qquad\chi(g)\in\{1,-1\}.
+\]
+This is well defined: the norm form of $\OK$ is $x^2+xy+\frac{1-D}4y^2\equiv(x-y)^2\pmod3$, so principal ideals of norm prime to $3$ have norm $\equiv1\pmod3$. The automorphism $\sigma_g$ sends $\zeta_3$ to $\zeta_3^{\Nm\fc}$, because $K(\zeta_3)/K$ is a subextension of the genus field and a prime of norm $n$ acts on $\sqrt{-3}$ by the Legendre symbol $(\frac{-3}{n})=(\frac{n}{3})$. Thus $\chi$ records the action of $\Gal(H/K)$ on $\zeta_3$. It is nontrivial, since $\zeta_3\in H\setminus K$, so exactly $h/2$ classes have $\chi=-1$, and the principal class is not among them.
+
+\begin{lemma}\label{lem:pairs}
+If $3\mid D$, no admissible triple has $\chi([\fa])=\chi([\fb])=-1$. Every other unordered pair of nonprincipal classes (repetition allowed) is realized by an admissible triple; when $3\nmid D$, every unordered pair of nonprincipal classes is realized.
+\end{lemma}
+
+\begin{proof}
+If $3\mid D$, condition \eqref{eq:admissible} requires $3\mid(p-1)(q-1)$, so $p$ and $q$ are not both $\equiv2\pmod3$; since $\chi([\fa])\equiv p$ and $\chi([\fb])\equiv q\pmod 3$, the first claim follows. Conversely, the certificate (Appendix~\ref{app:cert}) lists two distinct split primes in every nonprincipal class, all $\equiv1\pmod{24}$ if $3\nmid D$ and all $\equiv1\pmod 8$ if $3\mid D$. For an allowed pair choose distinct representatives $p,q$; when $3\mid D$ at least one of them is $\equiv1\pmod3$. Then $24\mid(p-1)(q-1)$, and the Chinese remainder theorem gives $k\equiv0\pmod{24}$ with the required square roots modulo $p$ and~$q$.
+\end{proof}
+
+The realization statement is not needed for the lower bounds; it shows that the finite list below contains no superfluous pairs.
+
+\subsection{The finite covering set}
+Let $\mathcal I_D$ be the set of unordered pairs of nonprincipal classes allowed by Lemma~\ref{lem:pairs} (repetition allowed). For each pair $(g_1,g_2)\in\mathcal I_D$ fix one admissible \emph{reference value} $\alpha_{g_1,g_2}$, constructed in Section~\ref{sec:reference}, and put
+\[
+\mathcal S_D=\begin{cases}\{\alpha_{g_1,g_2}:(g_1,g_2)\in\mathcal I_D\},& 3\nmid D,\\[2pt]
+\{\zeta_3^{\,e}\alpha_{g_1,g_2}:(g_1,g_2)\in\mathcal I_D,\ e=0,1,2\},& 3\mid D.\end{cases}
+\]
+We keep every pair and every twist exponent $e$ as a separate entry, even if two entries give equal or conjugate values. Each reference value is a unit by \cite[Theorem~3.3]{EngeSchertz2004}; by Lemma~\ref{lem:roots} every admissible value with nonprincipal classes is a unit times a root of unity, hence a unit, and values with a principal class are roots of unity. We call $\alpha\in H$ \emph{generating} if $K(\alpha)=H$.
+
+\begin{proposition}\label{prop:cover}
+Every element of $\mathcal A_D$ equals $\pm\alpha$ for some generating $\alpha\in\mathcal S_D$. Consequently, if every generating $\alpha\in\mathcal S_D$ has $P^+(\disc M_\alpha)\ge b_D$ and some element of $\mathcal A_D$ attains $b_D$, then $L_D=b_D$.
+\end{proposition}
+
+\begin{proof}
+Let $\rho\in\mathcal A_D$. By Lemma~\ref{lem:roots} its classes are nonprincipal, and by Lemma~\ref{lem:pairs} the pair is in $\mathcal I_D$. By Lemma~\ref{lem:roots} again, $\rho/\alpha_{g_1,g_2}\in\mu_{24}\cap H$, which is $\{\pm1\}$ or $\mu_6=\pm\mu_3$. So $\rho=\pm\alpha$ with $\alpha\in\mathcal S_D$, and $\alpha$ generates since $\rho$ does. Replacing $\alpha$ by $-\alpha$ changes neither $K(\alpha)$ nor $\disc M_\alpha$.
+\end{proof}
+
+For $3\mid D$ the proof uses only the inclusion $\mathcal A_D\subseteq\mathcal S_D\cup(-\mathcal S_D)$; it does not require every twist $\zeta_3^e\alpha_{g_1,g_2}$ to be itself an admissible value.
+
+\section{Computing the polynomials}\label{sec:computation}
+
+\subsection{Reference values}\label{sec:reference}
+Let $p\ne q$ be split primes, $N=pq$, with $24\mid(p-1)(q-1)$, and write their prime ideals as $\bigl[p,\tfrac{-b_p+\sqrt D}2\bigr]$ and $\bigl[q,\tfrac{-b_q+\sqrt D}2\bigr]$ with $b_p,b_q$ odd. Choose an odd integer $B$ with $B\equiv b_p\pmod{2p}$ and $B\equiv b_q\pmod{2q}$ such that
+\[
+B^2\equiv D\pmod{4N},\qquad\gcd\Bigl(\frac{B^2-D}{4N},N\Bigr)=1;
+\]
+the second condition can be met by adding a multiple of $2N$, since neither prime divides $D$. Put $\tau_0=\frac{-B+\sqrt D}2$ and $\alpha=w_{p,q}(\tau_0)$. From $\eta(z+1)=e^{\pi i/12}\eta(z)$ one gets
+\[
+w_{p,q}(z+N)=e^{-\pi i(p-1)(q-1)/12}\,w_{p,q}(z),
+\]
+so $N$ is a period of $w_{p,q}$. Taking $k\equiv\frac{1-B}2\pmod N$ and $k\equiv0\pmod{24}$ gives an admissible triple with $\theta+k\equiv\tau_0\pmod N$, so $\alpha$ is an admissible value (with $y=0$), and its ideals $\fa,\fb$ are the two prime ideals above.
+
+\subsection{Conjugates via an \texorpdfstring{$N$}{N}-system}
+An \emph{$N$-system} is a list of forms $[A_i,B_i,C_i]$ of discriminant $D$, $1\le i\le h$, one in each class, with
+\[
+\gcd(A_i,N)=1,\qquad B_i\equiv B\pmod{2N},\qquad N\mid C_i .
+\]
+Put $\tau_i=\frac{-B_i+\sqrt D}{2A_i}$. By \cite[Theorem~3.2]{EngeSchertz2004}, the conjugates of $\alpha$ over $K$ are the numbers $w_{p,q}(\tau_i)$, each conjugate occurring $h/[K(\alpha):K]$ times. (The theorem involves the exponent $24/\gcd(24,(p-1)(q-1))$, which is $1$ here.)
+
+An $N$-system is constructed from the reduced forms as follows. Given $[a,b,c]$, let $v\ge0$ be the least integer with $A=a+bv+cv^2$ coprime to $N$; such $v$ exists because modulo each prime dividing $N$ the polynomial $a+bV+cV^2$ is nonzero and has at most two roots. Put $b'=b+2cv$, choose $0\le\lambda<N$ with $A\lambda\equiv\frac{B-b'}2\pmod N$, and set
+\[
+A_i=A,\qquad B_i=b'+2A\lambda,\qquad C_i=\frac{B_i^2-D}{4A}.
+\]
+This form is properly equivalent to $[a,b,c]$ and has the three required properties.
+
+\emph{Twists.} If $3\mid D$ and $e\in\{1,2\}$, choose $v$ so that $A$ is coprime to $3N$. The ideal attached to $[A_i,B_i,C_i]$ has norm $A_i$, so its Artin automorphism sends $\zeta_3$ to $\zeta_3^{A_i}$. The conjugates of $\zeta_3^e\alpha$ over $K$ are therefore
+\begin{equation}\label{eq:twist}
+u_i=\zeta_3^{\,e(A_i\bmod 3)}\,w_{p,q}(\tau_i).
+\end{equation}
+(Whether one uses the Artin map or its inverse does not matter, since each nonzero residue modulo $3$ is its own inverse.) For $e=0$ put $u_i=w_{p,q}(\tau_i)$.
+
+\subsection{The integral orbit polynomial}
+Let $\Pi(X)=\prod_{i=1}^h(X-u_i)\in K[X]$ and
+\begin{equation}\label{eq:R}
+R(X)=\Pi(X)\,\overline{\Pi}(X),
+\end{equation}
+where the bar conjugates the coefficients. The roots of $\Pi$ form the orbit of $\zeta_3^e\alpha$ under $\Gal(H/K)$ (with multiplicity), and adjoining their complex conjugates gives the orbit under $\Gal(H/\Q)$. Hence $R$ has rational coefficients (it is fixed by complex conjugation) that are algebraic integers, so $R\in\Z[X]$ \emph{before} any numerical computation. By Lemma~\ref{lem:orbit}, $R=M^m$ where $M$ is the minimal polynomial of $\zeta_3^e\alpha$ and $m=2h/\deg M$.
+
+\subsection{Evaluating eta}\label{sec:eta}
+To evaluate $w_{p,q}(\tau_i)$, note that $\tau_i/p$, $\tau_i/q$, $\tau_i$ and $\tau_i/N$ are the points attached to the forms
+\[
+[A_ip,\,B_i,\,C_i/p],\quad[A_iq,\,B_i,\,C_i/q],\quad[A_i,\,B_i,\,C_i],\quad[A_iN,\,B_i,\,C_i/N],
+\]
+all of discriminant $D$. We evaluate $\eta$ at the point of a form by reducing the form, using
+\[
+\eta(z+n)=e^{\pi in/12}\eta(z)\ (n\in\Z),\qquad\eta(-1/z)=\sqrt{-iz}\;\eta(z)
+\]
+(principal square root) \cite[\S23.18]{DLMF}. Translating $z$ by $-n$ changes the form $[a,b,c]$ to $[a,\,b+2an,\,an^2+bn+c]$; inverting $z\mapsto-1/z$ changes it to $[c,-b,a]$. Repeating until the form is reduced brings $z$ to a point with $\operatorname{Im}z\ge\sqrt3/2$. There, with $\ee(z)=e^{2\pi iz}$, Euler's pentagonal number theorem gives
+\[
+\eta(z)=e^{\pi iz/12}\Bigl(1+\sum_{n=1}^{16}(-1)^n\bigl(\ee(z)^{n(3n-1)/2}+\ee(z)^{n(3n+1)/2}\bigr)+E\Bigr),\qquad
+|E|\le\frac{2\cdot200^{-425}}{1-200^{-52}},
+\]
+because $|\ee(z)|\le e^{-\pi\sqrt3}<1/200$, the first omitted exponent is $17\cdot50/2=425$, and consecutive exponents in each of the two omitted families differ by at least~$52$.
+
+Propagating these error bounds through \eqref{eq:twist} and \eqref{eq:R} gives an enclosure of every coefficient of $R$. Since $R\in\Z[X]$, any enclosure of radius less than $1/2$ determines the coefficient. The original computation used $1024$-bit interval arithmetic and obtained enclosures of radius at most $2^{-900}$ around the stated integers, for every entry.
+
+\subsection{Certifying the minimal polynomial and the discriminant}
+For each entry the certificate gives a monic $C\in\Z[X]$ with $R=C^m$, together with a prime $s$ (always $s=2$) such that
+\[
+\gcd(C,C')=1\quad\text{in }\F_s[X].
+\]
+Then $C$ is squarefree over $\Q$ (it is monic, so a repeated factor over $\Q$ would persist modulo $s$), and Lemma~\ref{lem:orbit} gives $C=M_\alpha$; no factorization routine is needed.
+
+For the lower bound, the certificate gives a prime $\ell$ and a monic polynomial $g\in\F_\ell[X]$ of degree one or two with
+\[
+g\mid C\quad\text{and}\quad g\mid C'\quad\text{in }\F_\ell[X].
+\]
+Then $C$ has a repeated root modulo $\ell$, so $\ell\mid\disc C$. Each such $\ell$ is at least the claimed minimum for its discriminant. The largest witness is $\ell=3449$, so trial division up to $58$ proves that all witnesses are prime. This avoids factoring the discriminants of the several hundred catalog polynomials.
+
+\subsection{Generation}
+At $D=-935$ three entries have minimal polynomials of degree $14$. Their degree over $K$ is at most $14<28=h$, so they do not generate $H$; Section~\ref{sec:935} explains why. For the five attaining values, the $h$ conjugates $u_i$ are pairwise more than $2^{-40}$ apart, so their $K$-orbits have $h$ elements and they generate $H$ over $K$. No generation test is needed for the other entries, since the lower bound is proved for all of them.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The four lower bounds}
+For $D\ne-879$, Table~\ref{tab:lists} summarizes the complete lists. An \emph{indexed entry} is an allowed unordered class pair together with a twist exponent. There are $h-1$ nonprincipal classes and $h(h-1)/2$ unordered pairs with repetition. When $3\mid D$, the $h/2$ classes with $\chi=-1$ give $\frac{h}{2}(\frac h2+1)/2$ excluded pairs, and each allowed pair contributes three twists.
+
+\begin{table}[ht]
+\centering
+\caption{The exhaustive lists for the four discriminants that need a search. The catalog lists each polynomial once up to the operations $S$ and $I$; at $D=-935$ it contains the three degree-$14$ polynomials of the nongenerating entries. Every other catalog polynomial has a witness prime $\ell\ge L_D$.}\label{tab:lists}
+\begin{tabular}{rrrrr}
+\toprule
+$D$ & class pairs & indexed entries & catalog polynomials & lower bound\\
+\midrule
+$-551$ & 325 & 325 & 91 & 67\\
+$-759$ & 198 & 594 & 161 & 37\\
+$-899$ & 91 & 91 & 28 & 101\\
+$-935$ & 378 & 378 & 120 & 107\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Lower bounds.} For $D=-879$ the lower bound is \eqref{eq:879}. For each of the other four discriminants, the tables of Appendix~\ref{app:cert} list the reduced forms, two prime representatives of every class, and the catalog polynomial of every indexed entry of $\mathcal S_D$. The integral orbit identities $R=C^m$ and the squarefreeness witnesses identify the minimal polynomials. The three degree-$14$ entries at $D=-935$ do not generate $H$. Every other entry has a witness prime $\ell\ge L_D$ dividing its discriminant. By Proposition~\ref{prop:cover}, $L_D$ is at least the number in the last column of Table~\ref{tab:lists}.
+
+\emph{Attainment.} The triples of Table~\ref{tab:attain} satisfy \eqref{eq:admissible}. To find the minimal polynomial of each attaining value $\rho$, compare it with the reference value $\alpha$ of the same class pair (Table~\ref{tab:attainref}). By Lemma~\ref{lem:roots}, $\rho/\alpha$ lies in the finite group $\mu_{24}\cap H$; a numerical evaluation of $\rho/\alpha$ with error far smaller than the distance between distinct elements of that group identifies it exactly. This gives $\rho=\pm\zeta_3^e\alpha$, and hence $M_\rho$ from the orbit polynomial of $\zeta_3^e\alpha$; these are the polynomials of Appendix~\ref{app:attain}. Their conjugates are separated, so each $\rho$ generates $H$, and the exact resultant computation gives \eqref{eq:discs}. The largest prime in \eqref{eq:discs} equals the lower bound in each case, so all five lower bounds are attained.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Reference values for the attaining triples. The pair $(i,j)$ refers to the form tables of Appendix~\ref{app:cert} (for $D=-879$, to the list in Appendix~\ref{app:879}); $(p_0,q_0,B)$ define the reference value $\alpha$; $e$ is the twist whose orbit polynomial is used; the last column is $\rho/\alpha$.}\label{tab:attainref}
+\begin{tabular}{rcrrrcc}
+\toprule
+$D$ & $(i,j)$ & $p_0$ & $q_0$ & $B$ & $e$ & $\rho/\alpha$\\
+\midrule
+$-551$ & $(1,24)$ & 97 & 337 & 18997 & 0 & $-1$\\
+$-759$ & $(2,3)$ & 761 & 2281 & 2776055 & 2 & $-\zeta_3^2$\\
+$-879$ & $(3,4)$ & 401 & 73 & 30093 & 1 & $\zeta_3$\\
+$-899$ & $(7,12)$ & 1657 & 73 & 186821 & 0 & $1$\\
+$-935$ & $(1,7)$ & 937 & 1153 & 1643579 & 0 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The exceptional pairs at \texorpdfstring{$D=-935$}{D=-935} and a degree-seven descent}\label{sec:935}
+
+Let $K=\Q(\sqrt{-935})$, $H=H_{-935}$, $\theta=\theta_{-935}$, and $G=\Cl(\OK)$, identified with $\Gal(H/K)$. Write $G[2]=\{g\in G:g^2=1\}$ and $G^2=\{g^2:g\in G\}$, and for a subgroup $V\subseteq G$ let $H^V$ be its fixed field. The three nongenerating entries of Table~\ref{tab:lists} are the three pairs of distinct nonidentity classes of order two. Their behaviour follows from \cite[Theorem~5]{EngeSchertz2013}; the construction below makes it explicit, in the spirit of the genus-field discussion in \cite[Section~5]{EngeSchertz2013}. Put
+\[
+u=\zeta_3^2\,w_{5,17}(\theta+1488),\qquad t=u-u^{-1}-2,\qquad F=\Q(t).
+\]
+
+\begin{theorem}\label{thm:935}
+The minimal polynomial of $t$ over $\Q$ is
+\begin{equation}\label{eq:Q7}
+Q(T)=T^7-11T^6-46T^5-136T^4-61T^3-132T^2-245T-245 .
+\end{equation}
+One has $H=K(t,\sqrt5,\sqrt{17})$ and $K(u)=K(t,\sqrt5)$. The splitting field of $Q$ is $K(t)$, with Galois group over $\Q$ dihedral of order fourteen. Moreover
+\[
+\disc F=-935^3,\qquad \disc Q=-5^9\,7^2\,11^{11}\,17^3\,31^2,\qquad[\mathcal O_F:\Z[t]]=5^3\cdot7\cdot11^4\cdot31 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The class group.} There are $28$ reduced forms, and exactly three nonprincipal ones of order two (the ambiguous forms with $b=a$):
+\[
+\fa_5=[5,5,48],\qquad \fa_{11}=[11,11,24],\qquad\fa_{17}=[17,17,18],
+\]
+whose ideals are the ramified primes above $5$, $11$ and $17$. Their product is the principal ideal $(\sqrt{-935})$, so $[\fa_5][\fa_{11}][\fa_{17}]=1$. Put $U=G[2]=\{1,[\fa_5],[\fa_{11}],[\fa_{17}]\}$. An abelian group of order $28$ with exactly three elements of order two is $G\cong C_7\times C_2\times C_2$, where $C_m$ is cyclic of order $m$. The factorization $-935=5\cdot(-11)\cdot17$ into prime discriminants shows that the genus field is $H^{G^2}=K(\sqrt5,\sqrt{17})$.
+
+\emph{The action on $u$.} The triple $(5,17,1488)$ is admissible, with $y=2$ since $5\equiv17\equiv2\pmod3$, and its ideals are the ramified primes above $5$ and $17$. Apply \cite[Theorem~5]{EngeSchertz2013} to $w_{5,17}^3$ (the exponent there is $24/\gcd(24,4\cdot16)=3$). With the Legendre symbols $(\frac5{17})=(\frac{17}5)=-1$, it gives
+\[
+(u^3)^{\sigma_{[\fa_5]}}=(u^3)^{\sigma_{[\fa_{17}]}}=-u^{-3}.
+\]
+Since $H$ contains no nontrivial cube root of unity (Lemma~\ref{lem:roots}), it follows that $u^{\sigma_{[\fa_5]}}=u^{\sigma_{[\fa_{17}]}}=-u^{-1}$ and $u^{\sigma_{[\fa_{11}]}}=u$. Hence $t$ is fixed by $U$.
+
+\emph{The polynomial.} The value $u$ is the negative of the reference value for the class pair $(7,27)$ in Appendix~\ref{app:tables935} (identified as in Section~\ref{sec:proof}), so its minimal polynomial is the catalog polynomial of that pair with $X\mapsto -X$:
+\begin{multline*}
+U(X)=X^{14}-25X^{13}+163X^{12}-466X^{11}+678X^{10}-573X^{9}-73X^{8}+797X^{7}\\
++73X^{6}-573X^{5}-678X^{4}-466X^{3}-163X^{2}-25X-1 .
+\end{multline*}
+Direct expansion gives $U(X)=X^7\,Q(X-X^{-1}-2)$, so $Q(t)=0$. Modulo $2$, $Q$ becomes $f(T)=T^7+T^6+T^3+T+1$, and $T^{128}\equiv T\pmod f$ together with $\gcd(f,T^2-T)=1$ in $\F_2[T]$ shows that $f$ is irreducible (for a polynomial of prime degree $7$ over $\F_2$, these two conditions characterize irreducibility). Hence $[F:\Q]=7$. As $K$ is quadratic, $K\cap F=\Q$, so $[K(t):K]=7$. Since $t$ is fixed by $U$ and $[H^U:K]=|G|/|U|=7$, we get $K(t)=H^U$. The subgroups $U$ and $G^2$ have orders $4$ and $7$, so they intersect trivially and $H$ is the compositum of $H^U=K(t)$ and $H^{G^2}=K(\sqrt5,\sqrt{17})$.
+
+\emph{The quadratic step.} Put $d=3282125$ and
+\[
+A(T)=1354T^6-17470T^5-36804T^4+19682T^3-162702T^2-1109315T-4205670 .
+\]
+Exact division shows $5A(T)^2\equiv d^2\bigl((T+2)^2+4\bigr)\pmod{Q(T)}$. Since $u-u^{-1}=t+2$, we have $(u+u^{-1})^2=(t+2)^2+4=5(A(t)/d)^2$, and $A(t)\ne0$ because $A$ has degree $6<7$. So $u+u^{-1}=\pm\sqrt5\,A(t)/d$, and with $2u=(t+2)+(u+u^{-1})$ this gives $\Q(u)=\Q(t,\sqrt5)$ and $K(u)=K(t,\sqrt5)$.
+
+\emph{Galois group and discriminants.} Complex conjugation acts on $G$ by inversion, so $\Gal(H^U/\Q)\cong C_7\rtimes C_2$ with inversion action, the dihedral group of order $14$. The subgroup fixing $F$ has order two and its conjugates intersect trivially, so the Galois closure of $F$, which is the splitting field of $Q$, is $H^U=K(t)$. The extension $K(t)/K$ is unramified and $K/\Q$ is ramified exactly at $5$, $11$, $17$, where the inertia groups of $K(t)/\Q$ have order two. Every element of order two in the dihedral group is a reflection, which permutes the seven embeddings of $F$ with one fixed point and three transpositions. The tame discriminant formula gives exponent $7-4=3$ at each of these primes. Complex conjugation has the same cycle type, so $F$ has one real and three pairs of complex embeddings, and the sign of $\disc F$ is $(-1)^3$. Thus $\disc F=-5^3\,11^3\,17^3=-935^3$. The exact discriminant of $Q$ and \eqref{eq:index} give the remaining two formulas.
+\end{proof}
+
+For each of the three pairs of distinct order-two classes, the ramified-prime formula of \cite[Theorem~5]{EngeSchertz2013} shows that the value is fixed by the automorphism attached to the product of the two classes: the relevant sign $(-1)^{3(p-1)(q-1)/4}$ equals $1$ for $(p,q)=(5,11),(5,17),(11,17)$, and the cube-root argument above passes from the cube to the value itself. Changing to other admissible representatives changes the value by a sign (Lemma~\ref{lem:roots}), which does not remove the fixing automorphism. This explains all three excluded entries.
+
+In Theorem~\ref{thm:935}, the primes $7$ and $31$ divide $\disc Q$ only because they divide the index $[\mathcal O_F:\Z[t]]$; neither ramifies in~$F$.
+
+\section{Scope of the computation and independent checks}\label{sec:verification}
+
+The four lower bounds for $D\ne-879$ rest on a finite computation: a high-precision evaluation of several thousand eta values, followed by exact finite-field arithmetic. Every input of that computation is printed in Appendix~\ref{app:cert}, so it can be repeated without any particular software. The lower bound at $D=-879$ and the descent in Section~\ref{sec:935} use only the theory above and short exact polynomial identities.
+
+The accompanying repository
+\begin{center}
+\url{https://github.com/ramanujamath/gee-double-eta-discriminant-primes}
+\end{center}
+contains the certificate in machine-readable form and short Python programs, using only the standard library, that check it:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+\item the form tables and every prime representative (primality, splitting, class, congruences), and the counts of Table~\ref{tab:lists};
+\item every squarefreeness witness and every discriminant witness $(\ell,g)$, by exact arithmetic in $\F_s[X]$ and $\F_\ell[X]$;
+\item every one of the $1388$ indexed entries, by recomputing the reference value, its $N$-system and its conjugates at $70$ significant digits, rounding $R$ (all coefficients were within $10^{-49}$ of integers), extracting $M$ with $R=M^m$ exactly, and comparing $M$ with the printed catalog polynomial; independently of the printed witnesses, a prime $\ell\ge L_D$ dividing $\disc M$ is found for every generating entry, and exactly the three entries at $D=-935$ described in Section~\ref{sec:935} fail to generate;
+\item the same class pairs recomputed with different prime representatives, which agree up to sign as Lemma~\ref{lem:roots} predicts, and, at $D=-879$, all $495$ entries, every generating one of which has $293\mid\disc M$, as Lemma~\ref{lem:ramification} predicts;
+\item the attaining triples, the identification of $\rho/\alpha$, the polynomials of Appendix~\ref{app:attain}, the conjugate separations, and the exact factorizations \eqref{eq:discs};
+\item every identity in the proof of Theorem~\ref{thm:935}.
+\end{enumerate}
+The programs in (3)--(5) use high-precision floating point rather than interval arithmetic, with large margins; they confirm the certificate but do not replace the error analysis of Section~\ref{sec:eta}.
+
+\appendix
+
+\section{Polynomials attaining the minima}\label{app:attain}
+For each row of Table~\ref{tab:attain},\allowbreak $M_D(X)=\sum_{i=0}^{h_D}c_iX^i$; the coefficients are listed in increasing order of $i$,\allowbreak ending with the leading coefficient $1$.
+
+\begin{small}\raggedright
+\begin{description}[leftmargin=4.2em,labelwidth=3.8em,itemsep=4pt]
+\item[$-551$] $(-1,\allowbreak -8,\allowbreak -28,\allowbreak -46,\allowbreak -61,\allowbreak 110,\allowbreak 154,\allowbreak 55,\allowbreak 231,\allowbreak -77,\allowbreak -319,\allowbreak 34,\allowbreak -291,\allowbreak -29,\allowbreak 291,\allowbreak 34,\allowbreak 319,\allowbreak -77,\allowbreak -231,\allowbreak 55,\allowbreak -154,\allowbreak 110,\allowbreak 61,\allowbreak -46,\allowbreak 28,\allowbreak -8,\allowbreak 1)$
+\item[$-759$] $(1,\allowbreak -7,\allowbreak 17,\allowbreak -13,\allowbreak 8,\allowbreak -27,\allowbreak 82,\allowbreak -21,\allowbreak -70,\allowbreak -110,\allowbreak 152,\allowbreak 28,\allowbreak -181,\allowbreak -28,\allowbreak 152,\allowbreak 110,\allowbreak -70,\allowbreak 21,\allowbreak 82,\allowbreak 27,\allowbreak 8,\allowbreak 13,\allowbreak 17,\allowbreak 7,\allowbreak 1)$
+\item[$-879$] $(1,\allowbreak 5,\allowbreak 30,\allowbreak -122,\allowbreak 59,\allowbreak -417,\allowbreak 601,\allowbreak 863,\allowbreak 3519,\allowbreak 3076,\allowbreak 4061,\allowbreak 1929,\allowbreak 4061,\allowbreak 3076,\allowbreak 3519,\allowbreak 863,\allowbreak 601,\allowbreak -417,\allowbreak 59,\allowbreak -122,\allowbreak 30,\allowbreak 5,\allowbreak 1)$
+\item[$-899$] $(1,\allowbreak 28,\allowbreak 371,\allowbreak 210,\allowbreak 120,\allowbreak -794,\allowbreak 1028,\allowbreak 56,\allowbreak 1028,\allowbreak -794,\allowbreak 120,\allowbreak 210,\allowbreak 371,\allowbreak 28,\allowbreak 1)$
+\item[$-935$] $(1,\allowbreak 3,\allowbreak 9,\allowbreak -33,\allowbreak 191,\allowbreak -340,\allowbreak 614,\allowbreak -943,\allowbreak 2021,\allowbreak -2417,\allowbreak 1419,\allowbreak 760,\allowbreak -809,\allowbreak -762,\allowbreak -1851,\allowbreak 762,\allowbreak -809,\allowbreak -760,\allowbreak 1419,\allowbreak 2417,\allowbreak 2021,\allowbreak 943,\allowbreak 614,\allowbreak 340,\allowbreak 191,\allowbreak 33,\allowbreak 9,\allowbreak -3,\allowbreak 1)$
+\end{description}\par
+\end{small}
+
+\section{The finite certificate}\label{app:cert}
+
+\subsection{What the certificate contains}
+For each of $D=-551,-759,-899,-935$, the tables below list:
+\begin{itemize}[leftmargin=2em]
+\item the reduced forms $[a_i,b_i,c_i]$, numbered from $i=0$ (the principal class), and for each nonprincipal class two split prime representatives $(p,b)$ and $(p',b')$, where $(p,b)$ stands for the ideal $\bigl[p,\frac{-b+\sqrt D}2\bigr]$, whose class is that of the reduced form of $[p,b,\frac{b^2-D}{4p}]$;
+\item the \emph{pair-to-catalog map}: for each $i\ge1$, the tokens of the indexed entries $(i,j)$ for $j=i,i+1,\dots,h-1$;
+\item the \emph{catalog}: polynomials $C_1,C_2,\dots$ with their witnesses.
+\end{itemize}
+
+\subsection{Reconstructing an indexed entry}
+For a pair $i\le j$, take the first representative $(p,b_p)$ of class $i$ and the first representative $(q,b_q)$ of class $j$ whose prime differs from $p$, and put $N=pq$. Let
+\[
+B_0=b_p+2p\,r_0,\qquad 0\le r_0<q,\qquad r_0\equiv\frac{b_q-b_p}2\,p^{-1}\pmod q,
+\]
+and replace $B_0$ by $B=B_0+2N\nu$ for the least $\nu\ge0$ with $\gcd\bigl((B^2-D)/(4N),\,N\bigr)=1$. The reference value is $\alpha=w_{p,q}\bigl(\frac{-B+\sqrt D}2\bigr)$. If $3\mid D$, the entry also has a twist index $e\in\{0,1,2\}$ and stands for $\zeta_3^e\alpha$; pairs with $\chi(i)=\chi(j)=-1$ are omitted. If $3\nmid D$, only $e=0$ occurs. The $N$-system is built from the reduced forms in table order by the rule of Section~\ref{sec:computation}, taking the least $v\ge0$ with $A$ coprime to $N$ (to $3N$ if $e\ne0$).
+
+\subsection{Reading the tokens}
+A catalog entry lists the coefficient tuple $(c_0,\dots,c_n)$ of $C_r(X)=\sum c_kX^k$, then the squarefreeness witness $s$, then the discriminant witness: the prime $\ell$ and the coefficients of $g$ in increasing order modulo $\ell$. All catalog polynomials are monic with constant term $\pm1$; most have degree $h$, and $21$ at $D=-759$ have degree $2h$. A token $r^{t}$ ($t=0,1,2,3$, with $r^0$ written $r$) stands for the polynomial $S^{\,t\bmod2}I^{\lfloor t/2\rfloor}(C_r)$; this is the polynomial $M$ with $R=M^m$, $m=2h/\deg M$, for that indexed entry. Equivalently, $C_r$ is the minimal polynomial of the entry up to replacing the value by its negative and/or its inverse, operations that preserve the discriminant. The maps list every pair separately, even when two tokens describe conjugate values, so the catalog compression assumes no unproved symmetry. An entry marked ``excluded'' has degree $14$ at $D=-935$; its value has degree at most $14$ over $K$ and does not generate the degree-$28$ extension $H/K$.
+
+\subsection{The data for \texorpdfstring{$D=-879$}{D=-879}}\label{app:879}
+Only the attaining reference is needed here. The reduced forms, in order, are
+\[
+\begin{gathered}
+[1,1,220],\ [2,-1,110],\ [2,1,110],\ [3,3,74],\ [4,-1,55],\ [4,1,55],\ [5,-1,44],\ [5,1,44],\\
+[6,-3,37],\ [6,3,37],\ [8,-7,29],\ [8,7,29],\ [10,-9,24],\ [10,-1,22],\ [10,1,22],\\
+[10,9,24],\ [11,-1,20],\ [11,1,20],\ [12,-9,20],\ [12,9,20],\ [15,-9,16],\ [15,9,16],
+\end{gathered}
+\]
+numbered $0$ to $21$. The reference uses $p_0=401$, $q_0=73$, $B=30093$, $e=1$; its orbit polynomial is $R=M^2$ with $M=M_{-879}$ of Appendix~\ref{app:attain}, and $\gcd(M,M')=1$ modulo~$2$.
+
+\clearpage
+\input{certificate_tables}
+
+\section*{Statements and declarations}
+\noindent\textbf{Funding.} No external funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data availability.} All certificate data and verification formulas are included in Appendix~\ref{app:cert}; a machine-readable copy and the verification programs are in the repository cited in Section~\ref{sec:verification}.
+
+\noindent\textbf{Use of artificial intelligence.} OpenAI ChatGPT was used to assist with the mathematical arguments, literature searches, computational design, code generation and execution, and the drafting and editing of the manuscript, including its appendices. Anthropic Claude was used to revise the exposition, audit the arguments, and write the independent verification programs described in Section~\ref{sec:verification}. The author retains responsibility for the mathematical claims, references, code and final text.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chavan}
+S.~Chavan, \emph{On discriminants of minimal polynomials of the Ramanujan $t_n$ class invariants}, Bull. Aust. Math. Soc. \textbf{108} (2023), 264--275. \url{https://doi.org/10.1017/S0004972723000278}
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \S23.18, \url{https://dlmf.nist.gov/23.18}.
+
+\bibitem{EngeSchertz2004}
+A.~Enge and R.~Schertz, \emph{Constructing elliptic curves over finite fields using double eta-quotients}, J. Th\'eor. Nombres Bordeaux \textbf{16} (2004), 555--568. \url{https://doi.org/10.5802/jtnb.460}
+
+\bibitem{EngeSchertz2013}
+A.~Enge and R.~Schertz, \emph{Singular values of multiple eta-quotients for ramified primes}, LMS J. Comput. Math. \textbf{16} (2013), 407--418. \url{https://doi.org/10.1112/S146115701300020X}
+
+\bibitem{EngeSutherland}
+A.~Enge and A.~V.~Sutherland, \emph{Class invariants by the CRT method}, in: Algorithmic Number Theory (ANTS IX), Lecture Notes in Comput. Sci. \textbf{6197}, Springer, Berlin, 2010, 142--156. \url{https://doi.org/10.1007/978-3-642-14518-6_14}
+
+\bibitem{Gee}
+A.~C.~P.~Gee, \emph{Class fields by Shimura reciprocity}, PhD thesis, Universiteit van Amsterdam, 2001. \url{https://pure.uva.nl/ws/files/3264816/16625_Thesis.pdf}
+
+\bibitem{HoubenStreng}
+M.~Houben and M.~Streng, \emph{Generalized class polynomials}, Res. Number Theory \textbf{8} (2022), Article~103. \url{https://doi.org/10.1007/s40993-022-00400-2}
+
+\end{thebibliography}
+
+\end{document}
